@@ -8,7 +8,6 @@ helps ensure the tail doesn't end up wagging the dog, even as we add
 progressively more complex checks to the solver. And indeed, this is gps's
 basic architecture:
 
-![Mostest Basic-est Arch](https://raw.githubusercontent.com/wiki/sdboyer/vsolver/Contributors/basicest-arch.png)
 ![Mostest Basic-est Arch](../basicest-arch.png)
 
 The [`solver`](https://github.com/sdboyer/gps/blob/master/solver.go) explores
