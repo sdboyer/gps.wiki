@@ -24,11 +24,13 @@ lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
 handle those files, implement gps' `Manifest` and `Lock`, respectively.
 
+## Manifests
+
 In [[the example|Minimum-Viable-Implementation]], we included neither a
 `Manifest` nor a `Lock`. This works - gps will simply treat every external
 import of the root project as
 [having no version constraint]((https://godoc.org/github.com/sdboyer/gps#Any)) - but for a
-real case, omitting one sorta misses the point of using gps.
+real case, omitting at least a `Manifest` sorta misses the point of using gps.
 
 OK, back to examples: let's say the project we're operating on imports
 `github.com/foo/bar`, and we only want to accept the `master` branch for it.
@@ -53,7 +55,11 @@ are mostly what meets the eye - they only allow versions of a certain type
 through. There's a little more to
 [`ProjectIdentifiers`](https://godoc.org/github.com/sdboyer/gps#ProjectIdentifier),
 though. They're another layer atop of `ProjectRoot`s, which are in turn a layer
-on top of plain old import paths. `ProjectIdentifiers` allow you to designate
+on top of plain old import paths.
+
+### `ProjectIdentifier`
+
+`ProjectIdentifiers` allow you to designate
 an alternate network location from which a given root import path should be
 fulfilled:
 
@@ -91,7 +97,7 @@ indicates they should be. For now, that flag is not accessible to tools; gps
 hardcodes it to only be enabled for the root project's test dependencies.
 (That'll make more sense when we get to `Analyzer`, later on.)
 
-But enough of manifests - on to `Lock`!
+## Lock
 
 While locks are solver outputs, they do play some role as solver inputs, as
 well. When a root lock is present, the solver will attempt to preserve the
@@ -128,7 +134,7 @@ instances must be created by
 This is done to ensure data consistency: passing a nil `Version` causes a
 panic._
 
-We can specify any type of version for a `LockedProject`: 
+We can specify any type of version for a `LockedProject`:
 
 ```go
 // v1.0.0 is a valid semver version; this creates a semver version
@@ -193,4 +199,4 @@ source was importing thirty new projects, either the solver would return a
 That's a pretty strong guarantee, but an important one for users of your tool:
 locked versions change only if there's absolutely no other choice.
 
-Unless, of course, the user _wants_ them to change. That's up next!
+Unless, of course, the user _wants_ them to change. [[That's up next!|ToChange,-ChangeAll,-and-Downgrade]]
