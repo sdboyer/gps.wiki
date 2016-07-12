@@ -37,12 +37,9 @@ func main() {
 	srcprefix := filepath.Join(build.Default.GOPATH, "src") + string(filepath.Separator)
 	importroot := filepath.ToSlash(strings.TrimPrefix(root, srcprefix))
 
-	// Set up params, including tracing
 	params := gps.SolveParameters{
 		RootDir:     root,
 		ImportRoot:  gps.ProjectRoot(importroot),
-		Trace:       true,
-		TraceLogger: log.New(os.Stdout, "", 0),
 	}
 
 	// Set up a SourceManager with the NaiveAnalyzer
