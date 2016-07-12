@@ -17,23 +17,15 @@ about direct dependencies, `A` and `B`; `C` is discovered through exploration.
 And exploration, in fact, *is* the solving process. Beginning from only the
 root project, the solve loop goes roughly like this:
 
-1. [Pick a dependency](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L256) that
-   is required, but for which a version has not yet been selected
-2. [Pick a version](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L598)
-   of that dependency (we call ident + version an [`atom`](https://github.com/sdboyer/vsolver/blob/v0.7.0/types.go#L75)) from a [queue of available versions](https://github.com/sdboyer/gps/blob/0.5.0/version_queue.go#L22)
-3. [Validate](https://github.com/sdboyer/gps/blob/0.5.0/satisfy.go#L6) that
-that atom meets all current constraints
+1. [Pick a dependency](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L256) that is required, but for which a version has not yet been selected
+2. [Pick a version](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L598) of that dependency (we call ident + version an [`atom`](https://github.com/sdboyer/vsolver/blob/v0.7.0/types.go#L75)) from a [queue of available versions](https://github.com/sdboyer/gps/blob/0.5.0/version_queue.go#L22)
+3. [Validate](https://github.com/sdboyer/gps/blob/0.5.0/satisfy.go#L6) that that `atom` meets all current constraints
     * This certainly means passing constraints set by other selected atoms, but
       can also include things like ensuring no import cycles would be created
-4. If validation succeeds, [select that atom](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L288), and proceed to
-the [queue of required, but not-yet-selected dep](https://github.com/sdboyer/gps/blob/0.5.0/selection.go#L146)
-   * Selecting the atom also means [adding any new dependencies](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L929-L943)
-     it introduces to the unselected queue
-5. If it does not, [try validation with the next version](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L615-L637) in the
-version queue
-6. If we're out of versions to try, [backtrack](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L730) to a
-   previous failure and try new versions of that, in hopes it might open new
-   possibilities
+4. If validation succeeds, [select that `atom`](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L288), and proceed to the [queue of required, but not-yet-selected dep](https://github.com/sdboyer/gps/blob/0.5.0/selection.go#L146)
+   * Selecting the `atom` also means [adding any new dependencies](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L929-L943) it introduces to the unselected queue
+5. If it does not, [try validation with the next version](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L615-L637) in the version queue
+6. If we're out of versions to try, [backtrack](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L730) to a previous failure and try new versions of that, in hopes it might open new possibilities
 7. If backtracking fails, then [solving failed](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L281)
 
 That's not the easiest thing to follow in the abstract, so here's an example. (We're working on replacing this text with a fancy iterative visualization!)
