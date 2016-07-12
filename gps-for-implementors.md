@@ -1,4 +1,4 @@
-_Hi! We're thrilled you're thinking about building a gps-based tool. Remember, feedback is always welcome!_
+_Hi! We're thrilled you're thinking about building a gps-based tool. Feedback on these docs, or the software, is always welcome!_
 
 gps is a library for folks interested in [fully solving the package management problem](https://medium.com/@sdboyer/so-you-want-to-write-a-package-manager-4ae9c17d9527). It's designed to provide a simple API that does the hard work for you, letting you focus on your particular tool's needs instead of the complexities of package management. Specifically, gps answers this question for a tool:
 
