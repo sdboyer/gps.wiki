@@ -1,5 +1,5 @@
-_Hi! We're thrilled you're thinking about building a `gps`-based tool. Feedback
-on these docs, or the software, is always welcome!_
+_Hi! We're thrilled you're thinking about building a tool with `gps`. Feedback
+on these docs, or the library itself, is always welcome!_ 🎉 
 
 `gps` is a library for folks interested in [fully solving the package management
 problem](https://medium.com/@sdboyer/so-you-want-to-write-a-package-manager-4ae9c17d9527).
