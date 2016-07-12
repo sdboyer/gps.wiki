@@ -41,7 +41,9 @@ solver, _ := gps.Prepare(params, sourcemgr)
 Almost everywhere that `ProjectRoot` is used in `gps`, it is expected to
 correspond not only to the root of a project, but also to the root of a
 repository. This may change in the future, but for now, assuming that project
-root == repository root makes a lot of things much, _much_ easier. The only
+root == repository root makes a lot of things much, _much_ easier.
+
+The only
 exception to this rule is the situation we're looking at right now: when
 declaring the project for which we're solving, it's OK for it not to be at a
 repository root. The only catch is, if your users want to make their project
