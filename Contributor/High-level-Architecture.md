@@ -8,7 +8,7 @@ helps ensure the tail doesn't end up wagging the dog, even as we add
 progressively more complex checks to the solver. And indeed, this is gps's
 basic architecture:
 
-![Mostest Basic-est Arch](../basicest-arch.png)
+![Mostest Basic-est Arch](https://cloud.githubusercontent.com/assets/21599/16764295/4892446a-47fb-11e6-9a52-ba56a1fbb423.png)
 
 The [`solver`](https://github.com/sdboyer/gps/blob/master/solver.go) explores
 the possible solutions (i.e., which dependencies to use at which versions),
@@ -24,7 +24,7 @@ abstractions -
 and import paths as
 strings](https://godoc.org/github.com/sdboyer/gps#PackageTree), and others.
 
-![](../basicest-division.png)
+![basicest-division](https://cloud.githubusercontent.com/assets/21599/16764296/4892a9a0-47fb-11e6-9a42-04e46d194c3b.png)
 
 This picture is mostly complete, though it's missing one thing - gps also uses
 an adapter between `solver` and `SourceManager`, called the
@@ -32,7 +32,7 @@ an adapter between `solver` and `SourceManager`, called the
 `solver` never actually talks to `SourceManager` directly; it only does so
 through the `bridge`.
 
-![](../basic-arch.png)
+![basic-arch](https://cloud.githubusercontent.com/assets/21599/16764293/488badb2-47fb-11e6-8f5c-91517072f07b.png)
 
 For the most part, the `bridge` just forwards calls from `solver` to
 `SourceManager`. The difference is that the `bridge` is focused solely on *this
@@ -42,7 +42,7 @@ or not the working copy has changes in it. `SourceManager`, on the other hand,
 deals *strictly* with unmodified, upstream code, originally sourced from some
 remote repository.
 
-![](../basic-sources.png)
+![basic-sources](https://cloud.githubusercontent.com/assets/21599/16764294/4891f758-47fb-11e6-8252-be0347ee98d9.png)
 
 The `bridge` transparently fields calls made from `solver` that deal with the
 current/root project, while passing along other requests to the
