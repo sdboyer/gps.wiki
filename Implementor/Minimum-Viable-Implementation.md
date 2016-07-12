@@ -30,10 +30,7 @@ import (
 )
 
 func main() {
-	// Operate on the current directory
 	root, _ := os.Getwd()
-	// Assume the current directory is correctly placed on a GOPATH, and derive
-	// the ProjectRoot from it
 	srcprefix := filepath.Join(build.Default.GOPATH, "src") + string(filepath.Separator)
 	importroot := filepath.ToSlash(strings.TrimPrefix(root, srcprefix))
 
@@ -42,16 +39,12 @@ func main() {
 		ImportRoot:  gps.ProjectRoot(importroot),
 	}
 
-	// Set up a SourceManager with the NaiveAnalyzer
 	sourcemgr, _ := gps.NewSourceManager(NaiveAnalyzer{}, ".repocache", false)
 	defer sourcemgr.Release()
 
-	// Prep and run the solver
 	solver, _ := gps.Prepare(params, sourcemgr)
 	solution, err := solver.Solve()
 	if err == nil {
-		// If no failure, blow away the vendor dir and write a new one out,
-		// stripping nested vendor directories as we go.
 		os.RemoveAll(filepath.Join(root, "vendor"))
 		gps.CreateVendorTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
 	}
