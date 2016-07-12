@@ -55,5 +55,4 @@ may be helpful. If your tool does make its own use of gps' `SourceMgr`, make
 sure to pass the same instance into `Prepare()` for some easy cache-based
 performance gains.
 
-Now, we're ready to look back at `NaiveAnalyzer`, and more generally, [[The
-ProjectAnalyzer]].
+Now, we're ready to look back at `NaiveAnalyzer`, and more generally, [[The ProjectAnalyzer]].
