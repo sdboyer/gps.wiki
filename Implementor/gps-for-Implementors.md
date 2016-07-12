@@ -18,4 +18,6 @@ gps that let you control how this question gets answered, while still
 maintaining general compatibility of approach with the rest of the Go
 ecosystem.
 
+Note that, before going much further, it might be worth reading the [[introduction|Introduction-to-gps]], if you haven't already.
+
 Next: [[Minimum Viable Implementation]]
