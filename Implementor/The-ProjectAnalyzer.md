@@ -46,8 +46,8 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
   interoperate with the full range of existing tooling: `glide`, `gb`, `godep`,
   `gpm`, etc. That means learning how to read *their* manifests and/or locks.
   For tools like `godep` that really only have a `Lock`-like concept
-  (`Godeps.json`), return it as that: `nil, lock, nil`. **Please, take care here. 
-  Failing to do this further fractures our ecosystem.**
+  (`Godeps.json`), return it as that: `nil, lock, nil`. **Please, take care with
+  this. Failing to do this further fractures our ecosystem.**
 
 `glide`'s implementation is a [good
 reference](https://github.com/sdboyer/glide/blob/vsolver/dependency/analyzer.go),
