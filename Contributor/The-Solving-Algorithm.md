@@ -1,10 +1,10 @@
-Solving is an iterative algorithm.
+The solver is an iterative algorithm.
 
 Probably the easiest way to approach the solving algorithm is by working
 backwards from the constraints it's trying to satisfy. To illustrate that, we
 need a simple depgraph:
 
-![](Contributors/1-simple.png)
+![1-simple](https://cloud.githubusercontent.com/assets/21599/16764407/f81c1c1c-47fb-11e6-9ce7-8a23db0808d1.png)
 
 There's our project's two dependencies, `A`, `B`, and a dependency `C` that's
 shared between `A` and `B`. (We'll return later to what exactly this
