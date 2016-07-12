@@ -19,7 +19,7 @@ The absolute minimum required to get `gps` running looks something like this:
 ```go
 package main
 
-// Drawn from https://github.com/sdboyer/vsolver/blob/master/example.go,
+// Drawn from https://github.com/sdboyer/gps/blob/master/example.go,
 // which you can build and test out on your own projects. Just don't run it on
 // anything with a volatile vendor/ directory - it will be overwritten!
 
