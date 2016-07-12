@@ -71,5 +71,4 @@ functioning dependency manager that does the meat of what `go get` does (modulo
 arguments), and even a few things better.
 
 Let's break this down, piece by piece. We'll build up from the simpler parts
-into the more complex. First up: [[SolveParameters|Solver Inputs:
-SolveParameters]].
+into the more complex. First up: [[SolveParameters|Solver-Inputs:-SolveParameters]]!
