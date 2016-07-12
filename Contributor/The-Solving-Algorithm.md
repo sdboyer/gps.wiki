@@ -20,7 +20,7 @@ root project, the solve loop goes roughly like this:
 1. [Pick a dependency](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L256) that
    is required, but for which a version has not yet been selected
 2. [Pick a version](https://github.com/sdboyer/gps/blob/0.5.0/solver.go#L598)
-   of that dependency (we call name + ident an "atom") from a [queue of available versions](https://github.com/sdboyer/gps/blob/0.5.0/version_queue.go#L22)
+   of that dependency (we call ident + version an [`atom`](https://github.com/sdboyer/vsolver/blob/v0.7.0/types.go#L75)) from a [queue of available versions](https://github.com/sdboyer/gps/blob/0.5.0/version_queue.go#L22)
 3. [Validate](https://github.com/sdboyer/gps/blob/0.5.0/satisfy.go#L6) that
 that atom meets all current constraints
     * This certainly means passing constraints set by other selected atoms, but
