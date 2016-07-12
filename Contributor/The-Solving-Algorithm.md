@@ -4,7 +4,7 @@ Probably the easiest way to approach the solving algorithm is by working
 backwards from the constraints it's trying to satisfy. To illustrate that, we
 need a simple depgraph:
 
-![](1-simple.png)
+![](Contributors/1-simple.png)
 
 There's our project's two dependencies, `A`, `B`, and a dependency `C` that's
 shared between `A` and `B`. (We'll return later to what exactly this
