@@ -17,8 +17,8 @@ like this:
 package main
 
 // Drawn from https://github.com/sdboyer/vsolver/blob/master/example.go,
-// which you can build and test out on your own projects. Don't run it on
-// anything with a volatile vendor/ directory!
+// which you can build and test out on your own projects. Just don't run it on
+// anything with a volatile vendor/ directory - it will be overwritten!
 
 import (
 	"go/build"
