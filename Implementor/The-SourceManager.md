@@ -21,10 +21,10 @@ defer sourcemgr.Release()
 We'll return to `NaiveAnalyzer` in a moment. First, the second parameter:
 `cache`.
 
-gps needs a lot of information from source repositories to do its work. Some of
+`gps` needs a lot of information from source repositories to do its work. Some of
 that information is VCS-level metadata, but the rest comes from static analysis
 of code. Ordinarily, these are things we'd extract from repositories kept on
-`$GOPATH`. Unfortunately, that won't work for gps.
+`$GOPATH`. Unfortunately, that won't work for `gps`.
 
 As it runs, the solver will request information from the `SourceManager` that
 requires checking out different versions of code to disk. It has to do this for
@@ -51,7 +51,7 @@ interface to see what work it might be able to do for you. In particular,
 [`ListPackages()`](https://godoc.org/github.com/sdboyer/gps#SourceMgr.ListPackages)
 and
 [`ListVersions()`](https://godoc.org/github.com/sdboyer/gps#SourceMgr.ListVersions)
-may be helpful. If your tool does make its own use of gps' `SourceMgr`, make
+may be helpful. If your tool does make its own use of `gps`' `SourceMgr`, make
 sure to pass the same instance into `Prepare()` for some easy cache-based
 performance gains.
 

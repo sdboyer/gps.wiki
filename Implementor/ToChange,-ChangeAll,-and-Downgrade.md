@@ -43,7 +43,7 @@ than `Upgrade`, so that the zero value corresponds to the common case -
 upgrading.)
 
 Keep in mind that, this only applies when dependencies are tagged with valid
-semver tags, and semver range constraints are applied - in such cases, gps will
+semver tags, and semver range constraints are applied - in such cases, `gps` will
 work from the bottom of the constrained range, rather than the top. The PHP
 community has found this capability useful in CI for ecosystem robustness;
 turning that flag on and quickly running tests can help users ensure their

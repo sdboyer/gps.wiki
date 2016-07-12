@@ -48,7 +48,7 @@ tool might want to proceed to solve anyway, even if the digests match - or not
 even bother checking the digests at all.
 
 Also...well, it's not actually a guarantee. There are failure modes outside of
-gps' control that would make the lock's solution invalid. All of them have a
+`gps`' control that would make the lock's solution invalid. All of them have a
 decidedly [`left-pad`](http://left-pad.io/)-ish flavor.
 
 * If the old lock contains a reference to a project that was [re]moved, then it
@@ -57,14 +57,14 @@ decidedly [`left-pad`](http://left-pad.io/)-ish flavor.
 * If the old lock pins a project to a (tag) version that has been [re]moved,
   then we're in a grey area. Strictly speaking, the lock is invalid, because a
   solve run without the lock could not reproduce the lock. However, in the
-  interest of depgraph stability, if gps detects a situation like this, it will
+  interest of depgraph stability, if `gps` detects a situation like this, it will
   still try to honor the lock's version of reality - but that's not guaranteed
   to work.
 
 There are various techniques your users can employ to defend themselves against
 these possibilities, the simplest of which is committing the generated
 `vendor/` directory. Maintaining central mirrors of all dependencies is another
-possibility. gps may also add a function to the `SourceManager` that checks a
+possibility. `gps` may also add a function to the `SourceManager` that checks a
 `Lock` against these kinds of upstream issues.
 
 Speaking of, [[SourceManagers||The SourceManager]] are our next stop.

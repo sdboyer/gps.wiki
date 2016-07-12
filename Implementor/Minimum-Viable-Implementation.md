@@ -2,7 +2,7 @@ Answering the general problem of versioned dependency management is
 [hard](https://en.wikipedia.org/wiki/Boolean_satisfiability_problem) (though in
 practice, not pathologically so). Shortcuts can be taken, but they tend to
 hamper user choice or create brittle dependency ecosystems, and invariably have
-nasty failure modes. 
+nasty failure modes.
 
 Consequently, gps attacks the general question through a constraint
 solving approach drawn from a combination of research, demonstrated industry
@@ -10,11 +10,11 @@ best practice, and good ol' fashioned [borrowing of other peoples'
 code](github.com/dart-lang/pub), all with a careful eye to meeting the Go
 ecosystem's particular requirements.
 
-Most importantly, gps strives to hide the complexity of the problem. It
+Most importantly, `gps` strives to hide the complexity of the problem. It
 provides an implementing tool considerable control, but within a confined set
 of choices that help keep the problem sane.
 
-The absolute minimum required to get gps running looks something like this:
+The absolute minimum required to get `gps` running looks something like this:
 
 ```go
 package main

@@ -1,36 +1,36 @@
 Now, the fun stuff.
 
-gps aims to make as few assumptions as possible, but package management is
-hard, and some assumptions are unavoidable. One of gps' primary assumptions is
+`gps` aims to make as few assumptions as possible, but package management is
+hard, and some assumptions are unavoidable. One of `gps`' primary assumptions is
 that there are two types of metadata that describe a project/package tree:
 
 * [`Manifests`](https://godoc.org/github.com/sdboyer/gps#Manifest) are
   primarily for expressing version constraints on dependencies. They do so by
   providing lists of
   [`ProjectConstraints`](https://godoc.org/github.com/sdboyer/gps#ProjectConstraint).
-  Manifests are the single most important **input** to a gps solver.
+  Manifests are the single most important **input** to a `gps` solver.
 * [`Locks`](https://godoc.org/github.com/sdboyer/gps#Lock) describe an exact,
   reproducible build. Locks are the
-  [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution) a gps solver
+  [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution) a `gps` solver
   returns - its **outputs**. However, locks can also act as supplemental
   inputs.
 
-While gps does define interfaces that a tool must implement, it does not care
+While `gps` does define interfaces that a tool must implement, it does not care
 where a tool gets the information from. It's probably a good idea to represent
 these as files contained within the project tree; for example, glide's manifest
 is [`glide.yaml`](https://glide.readthedocs.io/en/latest/glide.yaml/), and its
 lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Config`](https://godoc.org/github.com/Masterminds/glide/cfg#Config) and
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
-handle those files, implement gps' `Manifest` and `Lock`, respectively.
+handle those files, implement `gps`' `Manifest` and `Lock`, respectively.
 
 ## `Manifests`
 
 In [[the example|Minimum-Viable-Implementation]], we included neither a
-`Manifest` nor a `Lock`. This works - gps will simply treat every external
+`Manifest` nor a `Lock`. This works - `gps` will simply treat every external
 import of the root project as
 [having no version constraint]((https://godoc.org/github.com/sdboyer/gps#Any)) - but for a
-real case, omitting at least a `Manifest` sorta misses the point of using gps.
+real case, omitting at least a `Manifest` sorta misses the point of using `gps`.
 
 OK, back to examples: let's say the project we're operating on imports
 `github.com/foo/bar`, and we only want to accept the `master` branch for it.
@@ -69,7 +69,7 @@ gps.ProjectIdentifier{
 	NetworkName: "github.com/sdboyer/bar",
 }
 ```
-This tells gps that we want to fulfill import requiremnts from the tree of
+This tells `gps` that we want to fulfill import requiremnts from the tree of
 `github.com/foo/bar` by sourcing it from (what is presumably) a fork. You can
 also specify the exact URL: 
 
@@ -93,7 +93,7 @@ gps.ProjectIdentifier{
 Manifests also allow you to express test-only dependency constraints. The
 mechanics are essentially the same - build up a `[]gps.ProjectConstraint` - but
 test imports and constraints are only incorporated if a flag explicitly
-indicates they should be. For now, that flag is not accessible to tools; gps
+indicates they should be. For now, that flag is not accessible to tools; `gps`
 hardcodes it to only be enabled for the root project's test dependencies.
 (That'll make more sense when we get to `Analyzer`, later on.)
 
@@ -101,7 +101,7 @@ hardcodes it to only be enabled for the root project's test dependencies.
 
 While locks are solver outputs, they do play some role as solver inputs, as
 well. When a root lock is present, the solver will attempt to preserve the
-exact versions specified in the lock. This is the main strategy gps relies on
+exact versions specified in the lock. This is the main strategy `gps` relies on
 to minimize changes in the depgraph.
 
 Let's say that we'd already solved for `github.com/foo/bar`, and thus had some
@@ -147,7 +147,7 @@ branch := gps.NewBranch("master")
 revision := gps.Revision("af281525a8a371ca6929f63c88e569c1c62137ed")
 ```
 The preference here is strongly for `Revision`s - being immutable, they provide
-the greatest assurance of a reproducible build. For gps to really properly
+the greatest assurance of a reproducible build. For `gps` to really properly
 avoid changes, though, _both_ revision and version are needed. Given our
 example input manifest, that would look like this:
 
@@ -191,7 +191,7 @@ solution, fail := solver.Solve()
 Turns out, for this particular case, it is *not possible* that the solver could
 return a [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution) where
 the version of `github.com/foo/bar` changed. The exact reason why is
-complicated, but - barring a gps bug - even if the `master` branch of
+complicated, but - barring a `gps` bug - even if the `master` branch of
 `github.com/foo/bar` has new commits, and even if our `example-project`'s
 source was importing thirty new projects, either the solver would return a
 `Solution` with rev `af28152`, or solving would fail.

@@ -1,4 +1,4 @@
-gps provides a trace facility, which generates explanatory output as it moves
+`gps` provides a trace facility, which generates explanatory output as it moves
 through each step in the solving process. You can enable it, and pass the
 output straight through to `stdout`, like this:
 
@@ -6,12 +6,12 @@ output straight through to `stdout`, like this:
 params.Trace = true
 params.TraceLogger = log.New(os.Stdout, "", 0)
 ```
-and gps will spew forth as it moves through the solving process. `TraceLogger`
+and `gps` will spew forth as it moves through the solving process. `TraceLogger`
 takes a `*log.Logger`; you can redirect that output however you like.
 
-As part of gps' goal of making dependency management as not-hellish as
+As part of `gps`' goal of making dependency management as not-hellish as
 possible, we invest considerable effort in making this trace output
-informative. In the future, gps may provide a machine-friendly version of it,
+informative. In the future, `gps` may provide a machine-friendly version of it,
 but for now, it's meant for human eyes, looking at a terminal. They look
 something like this:
 
@@ -39,11 +39,11 @@ due to constraints from the root and `github.com/foo/bar`. Finally,
 tried, `1.0.0`._
 
 Looking at traces for known solver inputs is probably the fastest way to get an
-intuitive handle for how gps solving works. gps includes a
+intuitive handle for how `gps` solving works. `gps` includes a
 [large](https://github.com/sdboyer/gps/blob/v0.7.0/solve_basic_test.go#L296)
 [test](https://github.com/sdboyer/gps/blob/v0.7.0/solve_basic_test.go#L350)
 [suite](https://github.com/sdboyer/gps/blob/v0.7.0/solve_bimodal_test.go#L35)
-of different inputs with expected outputs; running them with `go test -v
+of different inputs with expected outputs. Running them with `go test -v
 -short` will include the trace output for each fixture.
 
 That's all the `SolveParameters` - we're ready to [[Prepare a solver!|Preparation-and-Memoization]]
