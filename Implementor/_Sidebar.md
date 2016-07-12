@@ -1,2 +1,2 @@
-* [[gps for implementors]]
-* [[Solve Inputs: SolveParameters]]
+* [[gps for Implementors]]
+* [[Solver Inputs: SolveParameters]]
