@@ -45,3 +45,5 @@ intuitive handle for how gps solving works. gps includes a
 [suite](https://github.com/sdboyer/gps/blob/v0.7.0/solve_bimodal_test.go#L35)
 of different inputs with expected outputs; running them with `go test -v
 -short` will include the trace output for each fixture.
+
+That's all the `SolveParameters` - we're ready to [[Prepare a solver!|Preparation-and-Memoization]]
