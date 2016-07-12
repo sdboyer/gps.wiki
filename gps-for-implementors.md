@@ -67,4 +67,4 @@ func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gp
 ```
 30 LoC! Hardly a robust or featureful implementation, but not too shabby for a functioning dependency manager that does the meat of what `go get` does (modulo arguments), plus a few things better.
 
-Let's break this down, piece by piece. We'll build up from the simpler parts into the more complex. First up: [[SolveParameters|Solver Inputs: SolveParameters]]
+Let's break this down, piece by piece. We'll build up from the simpler parts into the more complex. First up: [[SolveParameters|Solver Inputs: SolveParameters]].
