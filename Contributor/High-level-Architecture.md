@@ -8,7 +8,7 @@ helps ensure the tail doesn't end up wagging the dog, even as we add
 progressively more complex checks to the solver. And indeed, this is gps's
 basic architecture:
 
-![](Contributors/basicest-arch.png)
+[[Contributors/basicest-arch.png]]
 
 The [`solver`](https://github.com/sdboyer/gps/blob/master/solver.go) explores
 the possible solutions (i.e., which dependencies to use at which versions),
