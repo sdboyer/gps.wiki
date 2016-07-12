@@ -24,7 +24,7 @@ lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
 handle those files, implement gps' `Manifest` and `Lock`, respectively.
 
-## Manifests
+## `Manifests`
 
 In [[the example|Minimum-Viable-Implementation]], we included neither a
 `Manifest` nor a `Lock`. This works - gps will simply treat every external
@@ -97,7 +97,7 @@ indicates they should be. For now, that flag is not accessible to tools; gps
 hardcodes it to only be enabled for the root project's test dependencies.
 (That'll make more sense when we get to `Analyzer`, later on.)
 
-## Lock
+## `Lock`
 
 While locks are solver outputs, they do play some role as solver inputs, as
 well. When a root lock is present, the solver will attempt to preserve the
