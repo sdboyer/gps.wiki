@@ -51,6 +51,6 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
 
 `glide`'s implementation is a [good
 reference](https://github.com/sdboyer/glide/blob/vsolver/dependency/analyzer.go),
-particularly on the interoperation with other tools front.
+particularly on the front of interoperating with other tools.
 
 And finally, we're on to [[Solutions and Failures]].
