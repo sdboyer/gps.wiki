@@ -8,3 +8,4 @@
 * [[Preparation and Memoization]]
 * [[The SourceManager]]
   * [[The ProjectAnalyzer]]
+* [[Solutions and Failures]]
