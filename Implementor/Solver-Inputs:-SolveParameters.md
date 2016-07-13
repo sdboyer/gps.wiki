@@ -38,10 +38,10 @@ params := gps.SolveParameters{
 	
 solver, _ := gps.Prepare(params, sourcemgr)
 ```
-Almost everywhere that `ProjectRoot` is used in `gps`, it is expected to
+Almost everywhere that `ProjectRoot` is used in `gps`, it _must_
 correspond not only to the root of a project, but also to the root of a
-repository. This may change in the future, but for now, assuming that project
-root == repository root makes a lot of things much, _much_ easier.
+repository. This restriction may be relaxed in the future, but for now, assuming that project
+root == repository root avoids a whole bunch of classes of problems.
 
 The only
 exception to this rule is the situation we're looking at right now: when
