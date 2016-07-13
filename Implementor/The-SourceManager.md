@@ -5,10 +5,10 @@ repositories, both over the network and on disk.
 
 While [`SourceManager`](https://godoc.org/github.com/sdboyer/gps#SourceManager)
 is an interface, it's not really intended that tools implement their own.
-Rather, they should use the provided
-[`SourceMgr`](https://godoc.org/github.com/sdboyer/gps#SourceMgr). While the
+Rather, they should generally use the
+[`SourceMgr`](https://godoc.org/github.com/sdboyer/gps#SourceMgr) type provided by `gps`, via [`NewSourceManager`](https://godoc.org/github.com/sdboyer/gps#NewSourceManager). While the
 solver never makes an explicit type assertion, it's still fairly tightly
-coupled to `SourceMgr` in subtle ways. (An interface was only really used to
+coupled to `SourceMgr` in subtle ways. (The `SourceManager` interface was only really used to
 facilitate testing.)
 
 The [[original example|Minimum-Viable-Implementation]] sets up a `SourceMgr` like so:
