@@ -21,3 +21,19 @@ It's the same basic problem, just subtly shifted: rather than prescribing an exa
 There's probably a lot of solutions that would fit these requirements. A constraint solver's job is to efficiently search for a solution - often through a potentially large space of possible solutions - to preferably find the "ideal" one, but at minimum one that works.
 
 In general, constraint solving fits well with dependency management because of the structure of the problem: you've got dependencies, those dependencies may have dependencies, everything's got different versions of their dependencies that they work with, and for each dependency, there's likely at least a handful of versions to pick from. `gps` is designed to encompass all the possibilities, move efficiently through them, and come to a solution that will successfully compile.
+
+The general problem of versioned dependency management is
+[hard](https://en.wikipedia.org/wiki/Boolean_satisfiability_problem) - though in
+practice, usually not pathologically so. Shortcuts can be taken, but they tend to
+hamper user choice or create brittle dependency ecosystems, and invariably have
+nasty failure modes that the user has to deal with.
+
+Consequently, `gps` attacks the general question through a constraint
+solving approach drawn from a combination of research, demonstrated industry
+best practice, and good ol' fashioned [borrowing of other peoples'
+code](github.com/dart-lang/pub), all with a careful eye to meeting the Go
+ecosystem's particular requirements.
+
+Most importantly, `gps` strives to hide the complexity of the problem. It
+provides an implementing tool considerable control, but within a confined set
+of choices that help keep the problem sane.
