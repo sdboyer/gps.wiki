@@ -22,7 +22,7 @@ is [`glide.yaml`](https://glide.readthedocs.io/en/latest/glide.yaml/), and its
 lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Config`](https://godoc.org/github.com/Masterminds/glide/cfg#Config) and
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
-handle those files, implement `gps`' `Manifest` and `Lock`, respectively.
+handle those files, implement `gps`' `Manifest` and `Lock`, respectively. (At least, once [gps is merged in](https://github.com/Masterminds/glide/pull/384))
 
 ## `Manifests`
 
