@@ -1,12 +1,12 @@
 `gps` provides a trace facility, which generates explanatory output as it moves
-through each step in the solving process. You can enable it, and pass the
-output straight through to `stdout`, like this:
+through each step in the solving process. You can enable it (and pass the
+output straight to `stdout`) like this:
 
 ```go
 params.Trace = true
 params.TraceLogger = log.New(os.Stdout, "", 0)
 ```
-and `gps` will spew forth as it moves through the solving process. `TraceLogger`
+and `gps` will spew forth as it solves. `TraceLogger`
 takes a `*log.Logger`; you can redirect that output however you like.
 
 As part of `gps`' goal of making dependency management as not-hellish as
