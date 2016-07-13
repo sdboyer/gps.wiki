@@ -1,7 +1,7 @@
-One of `gps`' chief goals is that solving should produce a solution that can
-actually _build_. To that end, `gps` looks to the source - static analysis of
+One of `gps`' chief goals is that solving should produce a solution that not only meets version constraints, but can
+_actually compile_. To that end, `gps` looks to the source - static analysis of
 package import paths - to determine what all packages have to be present in
-order for a build to be successful.
+order for a build to be successful. In the future, `gps` will also perform type compatibility analysis between importers and importees, and reject solutions that fail that check.
 
 For the most part, this works well out of the box. `gps` knows how to ignore
 stdlib import paths, the [old unqualified `appengine`
