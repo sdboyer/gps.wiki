@@ -19,13 +19,13 @@ something like this:
 ✓ (root)
 | ? attempting github.com/foo/bar (with 1 packages)
 | ✓ select github.com/foo/bar at 1.0.0
-| | ? attempting bitbucket.com/hinkle/crinkle (with 1 packages)
+| | ? attempting bitbucket.org/hinkle/crinkle (with 1 packages)
 | | x bitbucket.com/hinkle/crinkle at 1.0.3 not allowed by constraint <=1.0.1:
 | | |   <=1.0.2 from root
 | | |   <=1.0.1 from github.com/foo/bar at 1.0.0
-| | x bitbucket.com/hinkle/crinkle at 1.0.2 not allowed by constraint <=1.0.1:
+| | x bitbucket.org/hinkle/crinkle at 1.0.2 not allowed by constraint <=1.0.1:
 | | |   <=1.0.1 from github.com/foo/bar at 1.0.0
-| | ✓ select bitbucket.com/hinkle/crinkle at 1.0.1
+| | ✓ select bitbucket.org/hinkle/crinkle at 1.0.1
 | | | ? attempting github.com/quark/quiggle (with 1 packages)
 | | | ✓ select github.com/quark/quiggle at 1.0.0
 ✓ solve successful
@@ -33,7 +33,7 @@ something like this:
 _In English: this trace describes a solve run that, after parsing the root
 project's code successfully, first looked for a version for
 `github.com/foo/bar` and found `1.0.0` acceptable; then it accepted
-`bitbucket.com/hinkle/crinkle` at `1.0.1` after rejecting `1.0.3` and `1.0.2`
+`bitbucket.org/hinkle/crinkle` at `1.0.1` after rejecting `1.0.3` and `1.0.2`
 due to constraints from the root and `github.com/foo/bar`. Finally,
 `github.com/quark/quiggle` was attempted, and worked on the first version
 tried, `1.0.0`._
