@@ -40,20 +40,20 @@ line between tools in text editors that can be reasonably run passively, versus
 invoked actively by the user.
 
 That said, it's crucial to understand the boundaries of the guarantee. Most
-importantly, matching hash digests **absolutely do not** guarantee that the
-solver would reach the _same_ solution as what's described in the lock. It
+importantly, matching hash digests **absolutely do not** guarantee that solving
+will produce the _same_ solution as what's described in the lock. It
 merely guarantees that it's *possible* the solver would reach the same
 solution. That means there are cases (e.g., user requesting updates) where your
 tool might want to proceed to solve anyway, even if the digests match - or not
 even bother checking the digests at all.
 
 Also...well, it's not actually a guarantee. There are failure modes outside of
-`gps`' control that would make the lock's solution invalid. All of them have a
+`gps`'s control that would make the lock's solution invalid. All of them have a
 decidedly [`left-pad`](http://left-pad.io/)-ish flavor.
 
-* If the old lock contains a reference to a project that was [re]moved, then it
-  is necessarily not a valid solution. Solving would likely fail, or if
-  possible, return a solution without the missing project.
+* If the old lock contains a reference to an upstream project that was [re]moved,
+  then it is necessarily not a valid solution. Realistically, solving is likely to
+  fail, though it's possible it would find a solution without the missing project.
 * If the old lock pins a project to a (tag) version that has been [re]moved,
   then we're in a grey area. Strictly speaking, the lock is invalid, because a
   solve run without the lock could not reproduce the lock. However, in the
