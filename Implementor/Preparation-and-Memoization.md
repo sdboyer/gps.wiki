@@ -40,7 +40,7 @@ line between tools in text editors that can be reasonably run passively, versus
 invoked actively by the user.
 
 That said, it's crucial to understand the boundaries of the guarantee. Most
-importantly, matching hash digests *absolutely do not* guarantee that the
+importantly, matching hash digests **absolutely do not** guarantee that the
 solver would reach the _same_ solution as what's described in the lock. It
 merely guarantees that it's *possible* the solver would reach the same
 solution. That means there are cases (e.g., user requesting updates) where your
