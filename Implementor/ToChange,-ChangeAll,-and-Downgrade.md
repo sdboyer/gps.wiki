@@ -30,8 +30,9 @@ params.ChangeAll = true
 
 Solving here would have the same effect on our version of `github.com/foo/bar`,
 but is generally more appropriate to use when the user has issued a command
-equivalent to `<tool> update` or `<tool> update --all`. In this case (and in
-most), setting `ChangeAll` to `true` has the same effect as passing a list of
+equivalent to `<tool> update --all` or `<tool> update` (without any projects specified).
+
+In most cases, setting `ChangeAll` to `true` has the same effect as passing a list of
 all `ProjectRoot`s in the lock to `ToChange`. There are some subtle
 differences, however, and it's preferable - not to mention easier - to only use
 `ChangeAll` if the user has explicitly requested a global update.
