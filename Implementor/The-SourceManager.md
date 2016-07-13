@@ -33,7 +33,7 @@ This is fine in an isolated cache area that is solely interested in upstream
 repository information; we can handle cleanup and errors by blowing away
 directories and starting again. Such recourse is not available to us on the
 `$GOPATH`, where mutating repositories is a no-no, and they may contain
-on-local state. Trying to avoid unintended consequences there is a bottomless
+local-only state. Trying to avoid unintended consequences there is a bottomless
 snake pit, so we use the `cache` instead.
 
 Of course, all that repository mutation also makes it tricky for more than one
