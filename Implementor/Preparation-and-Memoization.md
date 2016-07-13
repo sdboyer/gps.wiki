@@ -67,4 +67,4 @@ these possibilities, the simplest of which is committing the generated
 possibility. `gps` may also add a function to the `SourceManager` that checks a
 `Lock` against these kinds of upstream issues.
 
-Speaking of, [[SourceManagers||The-SourceManager]] are our next stop.
+Speaking of, [[SourceManagers|The-SourceManager]] are our next stop.
