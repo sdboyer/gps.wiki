@@ -31,8 +31,7 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
   manifest or lock information should probably return `nil, nil, nil`. You
   could return an error, but doing so eliminates the version from
   consideration, and will likely cause solving to seize up and fail.
-* gps caches the results of calling `GetInfo()` with respect to the
-  revision/version and repository on which it was called. Thus, implementations
+* gps caches the results your `ProjectAnalyzer` returns from `GetInfo()` with respect to the revision being analyzed. Thus, `ProjectAnalyzer` implementations
   should be stateless: given the same input code tree, `GetInfo()` should
   always return the same results.
 * Tools should generally not be doing any static analysis of source code in
