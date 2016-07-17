@@ -16,11 +16,12 @@ some form is recommended.
 
 If no error is returned, then the solver found a
 [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution). At this point,
-most real tools would probably want to persist the `Solution`. Either way, with
-the solution in hand, we can write out our dependency tree. The example
+most real tools would probably want to persist the solution, typically in the form of a lock file.
+
+Persistence or no, with the solution in hand, we can write out our dependency tree. The example
 implementation does it in-place after blowing away the existing `vendor/`
-directory, though real tools will probably want to write out a tree first, then
-swap it in for the existing `vendor/` directory only if there were no errors.
+directory. That's extremely unsafe, of course; real tools will probably want to write out a tree first to a tmp dir, then
+swap it in for the existing `vendor/` directory only if doing so caused no errors.
 
 The final boolean parameters to `CreateVendorTree` determines whether or not
 `vendor/` directories nested within dependencies should be removed. This should
