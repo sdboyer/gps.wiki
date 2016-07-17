@@ -12,11 +12,9 @@ package management. Specifically, `gps` answers this question for a tool:
 > versions - as provided by the repositories containing those packages - of the
 > imports should be used?
 
-There's a lot there, and a lot of it turns on what "should" means. This
+There's a lot there, and much of it turns on what "should" means. This
 documentation is written with the goal of explaining how to build tools using
-`gps` that let you control how this question gets answered, while still
-maintaining general compatibility of approach with the rest of the Go
-ecosystem.
+`gps` that let you control how this question gets answered.
 
 Note that, before going much further, it might be worth reading the [[introduction|Introduction-to-gps]], if you haven't already.
 
