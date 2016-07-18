@@ -93,8 +93,7 @@ func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gp
 functioning dependency manager that does the dep-fetching parts of what `go get` does (modulo
 arguments), and even does a few things better.
 
-Let's break this down, piece by piece. We'll build up from the simpler parts
-into the more complex. First up: `SolveParameters`.
+To explain how to implement `gps` in a somewhat more realistic tool, we're going to break this example down, building up from the simpler parts into the more complex. First up: `SolveParameters`.
 
 ## Solver Inputs: `SolveParameters`
 
