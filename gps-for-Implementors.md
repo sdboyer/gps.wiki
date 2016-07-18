@@ -806,8 +806,8 @@ the selected solution.
 
 The only time vendor stripping should create any kind of problem is if
 dependencies are storing either modified or just plain not-vendor code under
-their `vendor/` directory. There isn't a lot gps can do about this, really,
-which is why a foundational assumption of gps is that the `vendor/` directory
+their `vendor/` directory. There isn't a lot `gps` can do about this, really,
+which is why one of our foundational assumptions is that the `vendor/` directory
 is for...uh, upstream vendored code. Nevertheless, this option is available if
 the use case demands no stripping, or if the tool has its own version stripping
 logic that it prefers to use.
