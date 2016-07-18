@@ -698,10 +698,9 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
 
 `glide`'s implementation is a [good
 reference](https://github.com/sdboyer/glide/blob/vsolver/dependency/analyzer.go),
-particularly with respect to its interoperation with other tools.
-
-There's one last big thing to consider in your `ProjectAnalyzer`, relating to
-that `nil, lock, nil` return pattern.
+particularly with respect to its interoperation with other tools. Now, there's
+just one last big thing to consider in your `ProjectAnalyzer`, and it relates to that
+`nil, lock, nil` return pattern.
 
 #### Preferred Versions
 
