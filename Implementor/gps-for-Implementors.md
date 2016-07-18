@@ -26,9 +26,9 @@ Note that, before going much further, it might be worth skimming the
 - [Minimum Viable Implementation](#minimum-viable-implementation)
 - [Solver Inputs: `SolveParameters`](#solver-inputs-solveparameters)
   - [Manifests and Locks](#manifests-and-locks)
-  - [`Manifests`](#manifests)
+  - [`Manifest` data](#manifest-data)
     - [`ProjectIdentifier`](#projectidentifier)
-  - [`Lock`](#lock)
+  - [`Lock` data](#lock-data)
   - [`ToChange`, `ChangeAll` and `Downgrade`](#tochange-changeall-and-downgrade)
   - [Ignoring Packages](#ignoring-packages)
   - [`Trace` and `Tracelogger`](#trace-and-tracelogger)
@@ -176,7 +176,7 @@ lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
 handle those files, implement `gps`' `Manifest` and `Lock`, respectively. (At least, once [gps is merged in](https://github.com/Masterminds/glide/pull/384))
 
-### `Manifests`
+### `Manifest` data
 
 In [the example](#minimum-viable-implementation), we included neither a
 `Manifest` nor a `Lock`. This works - `gps` will simply treat every external
@@ -249,9 +249,9 @@ indicates they should be. For now, that flag is not accessible to tools; `gps`
 hardcodes it to only be enabled for the root project's test dependencies.
 (That'll make more sense when we get to `Analyzer`, later on.)
 
-### `Lock`
+### `Lock` data
 
-While locks are solver outputs, they do play some role as solver inputs, as
+While `Locks` are solver outputs, they do play some role as solver inputs, as
 well. When a root lock is present, the solver will attempt to preserve the
 exact versions specified in the lock. This is the main strategy `gps` relies on
 to minimize changes in the depgraph.
@@ -704,7 +704,7 @@ There's one last big thing to consider in your `ProjectAnalyzer`, though.
 #### Preferred Versions
 
 `Locks`, being solver outputs, mostly don't matter to solving - though as we
-[covered earlier](#locks), an exception is made for the root project's lock.
+[covered earlier](#lock-data), an exception is made for the root project's lock.
 That small exception allows the solver to keep versions stable across solves if
 possible (unless updates are requested).
 
