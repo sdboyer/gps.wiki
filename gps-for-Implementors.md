@@ -15,7 +15,7 @@ There's a lot there, and much of it turns on what "should" means. This
 documentation is written with the goal of explaining how to create tools using
 `gps` that let you control how this question gets answered.
 
-Note that, before going much further, it might be worth skimming the
+Note that it might be worth skimming the
 [[general introduction|Introduction-to-gps]], if you haven't already.
 
 ---
