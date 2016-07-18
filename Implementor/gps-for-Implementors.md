@@ -21,7 +21,7 @@ Note that, before going much further, it might be worth skimming the
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+#### Table of Contents
 
 - [Minimum Viable Implementation](#minimum-viable-implementation)
 - [Solver Inputs: `SolveParameters`](#solver-inputs-solveparameters)
@@ -427,11 +427,11 @@ When you tell `gps` to ignore an import path, it's important to remember that `g
 not only ignores the package at that import path, but it also ignores any new
 import paths introduced in that package. For example, let's say we have the following import graph: package `root` imports packages `A` and `B`, etc.:
 
-[[ignore-base.png]]
+![](https://cloud.githubusercontent.com/assets/21599/16905176/11a78b4e-4c70-11e6-8a8e-65f9f25c5c96.png)
 
 If the solver were operating on this import graph and were told to ignore `B`, we might visualize it as so:
 
-[[ignore-ignored.png]]
+![](https://cloud.githubusercontent.com/assets/21599/16905177/13c5a91a-4c70-11e6-97c9-f2303acdd155.png)
 
 The import link from `Root` to `B` is ignored when looking at `Root`'s import
 paths. `B` never makes it into the import graph, and as a result, `D` is never
@@ -714,7 +714,7 @@ explain how they work, we need an example.
 
 Given that we're solving for `Root` on this import graph:
 
-[[ignore-base.png]]
+![](https://cloud.githubusercontent.com/assets/21599/16905176/11a78b4e-4c70-11e6-8a8e-65f9f25c5c96.png)
 
 When it comes time for the solver to pick a version for `D`, then:
 
