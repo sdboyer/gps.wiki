@@ -9,8 +9,7 @@ package management. Specifically, `gps` answers this question for a tool:
 
 > Given a tree of Go code, the dependencies it transitively imports, and some
 > constraints on which versions of those imported packages are acceptable, what
-> versions - as provided by the repositories containing those packages - of the
-> imports should be used?
+> versions of those dependencies should be used?
 
 There's a lot there, and much of it turns on what "should" means. This
 documentation is written with the goal of explaining how to create tools using
@@ -18,6 +17,8 @@ documentation is written with the goal of explaining how to create tools using
 
 Note that, before going much further, it might be worth skimming the
 [[general introduction|Introduction-to-gps]], if you haven't already.
+
+---
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
