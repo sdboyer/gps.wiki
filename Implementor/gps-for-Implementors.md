@@ -13,11 +13,33 @@ package management. Specifically, `gps` answers this question for a tool:
 > imports should be used?
 
 There's a lot there, and much of it turns on what "should" means. This
-documentation is written with the goal of explaining how to build tools using
+documentation is written with the goal of explaining how to create tools using
 `gps` that let you control how this question gets answered.
 
 Note that, before going much further, it might be worth skimming the
 [[general introduction|Introduction-to-gps]], if you haven't already.
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Minimum Viable Implementation](#minimum-viable-implementation)
+- [Solver Inputs: `SolveParameters`](#solver-inputs-solveparameters)
+  - [Manifests and Locks](#manifests-and-locks)
+  - [`Manifests`](#manifests)
+    - [`ProjectIdentifier`](#projectidentifier)
+  - [`Lock`](#lock)
+  - [`ToChange`, `ChangeAll` and `Downgrade`](#tochange-changeall-and-downgrade)
+  - [Ignoring Packages](#ignoring-packages)
+  - [`Trace` and `Tracelogger`](#trace-and-tracelogger)
+- [Preparing a `Solver`](#preparing-a-solver)
+  - [`Solve.HashInputs()`](#solvehashinputs)
+- [The `SourceManager`](#the-sourcemanager)
+  - [The `ProjectAnalyzer`](#the-projectanalyzer)
+    - [Preferred Versions](#preferred-versions)
+- [`Solutions` and Failures](#solutions-and-failures)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Minimum Viable Implementation
 
