@@ -700,7 +700,8 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
 reference](https://github.com/sdboyer/glide/blob/vsolver/dependency/analyzer.go),
 particularly with respect to its interoperation with other tools.
 
-There's one last big thing to consider in your `ProjectAnalyzer`, though.
+There's one last big thing to consider in your `ProjectAnalyzer`, relating to
+that `nil, lock, nil` return pattern.
 
 #### Preferred Versions
 
@@ -710,7 +711,7 @@ That small exception allows the solver to keep versions stable across solves if
 possible (unless updates are requested).
 
 `gps` has a similar exception for `Locks` that come from dependencies. Versions
-coming out of a dependency's lock are referred to as "preferred versions." To
+coming out of a dependency's lock are referred to as _preferred versions_. To
 explain how they work, we need an example.
 
 Given that we're solving for `Root` on this import graph:
@@ -723,7 +724,8 @@ When it comes time for the solver to pick a version for `D`, then:
   provided, but the solver finds it has to reject the version for `D` given in
   `Root`'s lock data
 * AND IF the `ProjectAnalyzer`'s `GetInfo()` method reports a `Lock` for `B`
-* AND IF that `Lock` contains a version for `D` (the "preferred version")
+* AND IF that `Lock` contains a version for `D` (`B`'s' so-called _preferred
+  version_)
 * AND IF that version of `D` is acceptable according to all other constraints
 * THEN the solution will select `D` at the version specified in `B`'s `Lock`.
 
@@ -738,16 +740,17 @@ will probably end up in the `Solution`. That'll be the case unless/until:
 * Another dependency's `Lock` expresses a preferred version for the same dep
 
 In practice, this means `gps`-based tools can transparently act like `godep`
-until the user tells them not to, or the depgraph makes doing so impossible.
+for transitive dependencies until the user says otherwise, or the depgraph
+makes it impossible. We sometimes call this property **transitive stability**.
 
 Now, nothing blows up if two different deps express a preferred version for a
 third, but obviously, only one can ultimately win. Again, an example: say that
-the solver is trying to pick a version for `C` from the example, on which both
-`A` and `B` depend. Currently, `gps` allows only one preferred version to be
-expressed, so the solver would pick one of `A` or `B` based on complex (but
-deterministic) criteria. While it's hard to know which would provide the
-preferred version, once one is picked, the same rules apply - the version will
-be used only if it meets all constraints.
+the solver is trying to pick a version for `C`, on which both `A` and `B`
+depend. Currently, `gps` allows only one preferred version to be expressed, so
+the solver would pick one of `A` or `B` based on complex (but deterministic)
+criteria. At that point, the same rules apply - the picked preferred version
+will be used only if it meets all constraints, and the root lock doesn't offer
+an [acceptable] version.
 
 A tool can implement preferred versions by returning a `Lock` from `GetInfo()`:
 
@@ -758,14 +761,14 @@ func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gp
 	return findAManifestElseNil(), findSomeLockDataElseNil(), nil
 }
 ```
-
-Preferred versions are, unquestionably, a bit magical. If that's not acceptable
-for your tool, you can ensure they're never used by always returning a `nil` `Lock`:
+Now, preferred versions are definitely sorta magical. If that's not acceptable
+for your tool, you can ensure they're never used by always returning a `nil`
+`Lock`:
 
 ```go
-type NaiveAnalyzer struct{}
+type NoMagicAnalyzer struct{}
 
-func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a NoMagicAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return findAManifestElseNil(), nil, nil
 }
 ```
@@ -783,10 +786,10 @@ if err == nil {
 }
 ```
 If solving fails, the error returned will (or should - this is an area [we're
-working on](https://github.com/sdboyer/gps/issues/20)) describe what caused the
-failure. This could be something simple, or something complex. Either way, it's
-gps' goal that the error be digestible for users, so sending it back to them in
-some form is recommended.
+actively improving](https://github.com/sdboyer/gps/issues/20)) describe what
+caused the failure. This could be something simple, or something complex.
+Either way, it's gps' goal that the error be digestible for users, so sending
+it back to them in some form is recommended.
 
 If no error is returned, then the solver found a
 [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution). At this point,
