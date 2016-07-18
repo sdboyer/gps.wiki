@@ -738,7 +738,7 @@ will probably end up in the `Solution`. That'll be the case unless/until:
 
 In practice, this means `gps`-based tools can transparently act like `godep`
 for transitive dependencies until the user says otherwise, or the depgraph
-makes it impossible. We sometimes call this property **transitive stability**.
+makes it impossible. We sometimes call this property **transitive version stability**.
 
 Now, nothing blows up if two different deps express a preferred version for a
 third, but obviously, only one can ultimately win. Again, an example: say that
