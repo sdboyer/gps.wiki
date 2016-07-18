@@ -720,14 +720,13 @@ Given that we're solving for `Root` on this import graph:
 
 When it comes time for the solver to pick a version for `D`, then:
 
-* IF the `SolveParameters` contain no lock data (from `Root`), OR lock data is
-  provided, but the solver finds it has to reject the version for `D` given in
-  `Root`'s lock data
+* IF the `SolveParameters` contain no lock data (from `Root`), OR the version
+  for `D` fails to meet constraints
 * AND IF the `ProjectAnalyzer`'s `GetInfo()` method reports a `Lock` for `B`
-* AND IF that `Lock` contains a version for `D` (`B`'s' so-called _preferred
-  version_)
-* AND IF that version of `D` is acceptable according to all other constraints
-* THEN the solution will select `D` at the version specified in `B`'s `Lock`.
+* AND IF that `Lock` contains a version for `D` (this is `B`'s' _preferred
+  version_ of `D`)
+* AND IF that preferred version of `D` is acceptable according to all other constraints
+* THEN the solution will select `D` at `B`'s preferred version.
 
 This fairly abstruse path is important for the Go ecosystem because it builds
 a bridge to the way most Go dependency management tools (such as
