@@ -753,9 +753,9 @@ an [acceptable] version.
 A tool can implement preferred versions by returning a `Lock` from `GetInfo()`:
 
 ```go
-type NaiveAnalyzer struct{}
+type PreferredVersionsAnalyzer struct{}
 
-func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a PreferredVersionsAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return findAManifestElseNil(), findSomeLockDataElseNil(), nil
 }
 ```
