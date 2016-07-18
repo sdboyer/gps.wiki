@@ -150,7 +150,7 @@ company-internal monorepos.
 
 ### Manifests and Locks
 
-Now, the fun stuff.
+Now, the fun stuff!
 
 `gps` aims to make as few assumptions as possible, but package management is
 hard, and some assumptions are unavoidable. One of `gps`' primary assumptions is
@@ -182,7 +182,7 @@ In [the example](#minimum-viable-implementation), we included neither a
 `Manifest` nor a `Lock`. This works - `gps` will simply treat every external
 import of the root project as
 [having no version constraint]((https://godoc.org/github.com/sdboyer/gps#Any)) - but for a
-real case, omitting at least a `Manifest` sorta misses the point of using `gps`.
+real tool, not providing at least a `Manifest` sorta misses the point of using `gps`.
 
 OK, back to examples: let's say the project we're operating on imports
 `github.com/foo/bar`, and we only want to accept the `master` branch for it.
