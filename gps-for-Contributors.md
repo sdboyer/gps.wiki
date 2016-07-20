@@ -1,6 +1,8 @@
 _Hi! We're thrilled you're thinking about contributing to `gps`. Feedback on
 these docs, or the library itself, is always welcome!_ 🎉 🎉 
 
+These docs provide higher-level insight into how `gps` works, with the goal of making it easier to wrap your head around it all. [CONTRIBUTING.md](https://github.com/sdboyer/gps/blob/master/CONTRIBUTING.md) has more of the logistical info. Please also note that `gps` abides by a [`Code of Conduct`](https://github.com/sdboyer/gps/blob/master/CODE_OF_CONDUCT.md), and is MIT-licensed.
+
 **WARNING**: these docs still need a lot of love - we're focusing more on the
 [[documentation for implementors|gps-for-Implementors]] right now. Familiarity
 with those is mostly assumed anyway in these documents, as it's hard to make
