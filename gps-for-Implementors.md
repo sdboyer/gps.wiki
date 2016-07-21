@@ -465,19 +465,24 @@ but for now, it's meant for human eyes, looking at a terminal. It looks
 something like this:
 
 ```
-✓ (root)
-| ? attempting github.com/foo/bar (with 1 packages)
-| ✓ select github.com/foo/bar at 1.0.0
-| | ? attempting bitbucket.org/hinkle/crinkle (with 1 packages)
-| | x bitbucket.com/hinkle/crinkle at 1.0.3 not allowed by constraint <=1.0.1:
-| | |   <=1.0.2 from root
-| | |   <=1.0.1 from github.com/foo/bar at 1.0.0
-| | x bitbucket.org/hinkle/crinkle at 1.0.2 not allowed by constraint <=1.0.1:
-| | |   <=1.0.1 from github.com/foo/bar at 1.0.0
-| | ✓ select bitbucket.org/hinkle/crinkle at 1.0.1
-| | | ? attempting github.com/quark/quiggle (with 1 packages)
-| | | ✓ select github.com/quark/quiggle at 1.0.0
-✓ solve successful
+✓ select (root)
+| ? attempt github.com/foo/bar with 1 pkgs; 1 versions to try
+| | try github.com/foo/bar@1.0.0
+| ✓ select github.com/foo/bar@1.0.0 w/1 pkgs
+| | ? attempt bitbucket.com/hinkle/crinkle with 1 pkgs; 4 versions to try
+| | | try bitbucket.com/hinkle/crinkle@1.0.3
+| | | ✗ bitbucket.com/hinkle/crinkle@1.0.3 not allowed by constraint <=1.0.1:
+| | | |   <=1.0.2 from (root)
+| | | |   <=1.0.1 from github.com/foo/bar@1.0.0
+| | | try bitbucket.com/hinkle/crinkle@1.0.2
+| | | ✗ bitbucket.com/hinkle/crinkle@1.0.2 not allowed by constraint <=1.0.1:
+| | | |   <=1.0.1 from github.com/foo/bar@1.0.0
+| | | try foo@1.0.1
+| | ✓ select bitbucket.com/hinkle/crinkle@1.0.1 w/1 pkgs
+| | | ? attempt bang with 1 pkgs; 1 versions to try
+| | | | try github.com/quark/quiggle@1.0.0
+| | | ✓ select github.com/quark/quiggle@1.0.0 w/1 pkgs
+✓ found solution with 3 packages from 3 projects
 ```
 _In English: this trace describes a solve run that, after parsing the root
 project's code successfully, first looked for a version for
