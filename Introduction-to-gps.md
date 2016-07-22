@@ -31,7 +31,7 @@ nasty failure modes that the user has to deal with.
 Consequently, `gps` attacks the general question through a constraint
 solving approach drawn from a combination of research, demonstrated industry
 best practice, and good ol' fashioned [borrowing of other peoples'
-code](github.com/dart-lang/pub), all with a careful eye to meeting the Go
+code](https://github.com/dart-lang/pub), all with a careful eye to meeting the Go
 ecosystem's particular requirements.
 
 Most importantly, `gps` strives to hide the complexity of the problem. It
