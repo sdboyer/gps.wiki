@@ -85,13 +85,18 @@ func main() {
 
 type NaiveAnalyzer struct{}
 
-func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a NaiveAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return nil, nil, nil
 }
+
+func (a NaiveAnalyzer) Info() (name string, version *semver.Version) {
+	v, _ := semver.NewVersion("v0.0.1")
+	return "example-analyzer", v
+}
 ```
-30 LoC! Hardly a robust or featureful implementation, but not too shabby for a
-functioning dependency manager that does the dep-fetching parts of what `go get` does (modulo
-arguments), and even does a few things better.
+35 LoC! Hardly a robust or featureful implementation, but not too shabby for a
+working dependency manager that does the dep-fetching parts of what `go get` does (modulo
+arguments).
 
 To explain how to implement `gps` in a somewhat more realistic tool, we're going to break this example down, building up from the simpler parts into the more complex. First up: `SolveParameters`.
 
@@ -659,16 +664,16 @@ front. Instead, we collect it on the fly, via a
 [`ProjectAnalyzer`](https://godoc.org/github.com/sdboyer/gps#ProjectAnalyzer).
 
 `SourceMgr` relies on a `ProjectAnalyzer` in order to fulfill its
-[`GetProjectInfo()`](https://godoc.org/github.com/sdboyer/gps#SourceMgr.GetProjectInfo)
+[`GetManifestAndLock()`](https://godoc.org/github.com/sdboyer/gps#SourceMgr.GetManifestAndLock)
 method. `SourceMgr` takes care of making sure the requested `Version` of the
 repository in question is checked out, then calls the injected
-`ProjectAnalyzer.GetInfo()` method with the appropriate `ProjectRoot` (root
+`ProjectAnalyzer.DeriveManifestAndLock()` method with the appropriate `ProjectRoot` (root
 import path) and the `path` to the checkout's root directory.
 
 ```go
 type NaiveAnalyzer struct{}
 
-func (a NaiveAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a NaiveAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return nil, nil, nil
 }
 ```
@@ -684,12 +689,12 @@ There are several things to keep in mind when implementing a `ProjectAnalyzer`:
   manifest or lock information should probably return `nil, nil, nil`. You
   could return an error, but doing so eliminates the version from
   consideration, and will likely cause solving to seize up and fail.
-* gps caches the results your `ProjectAnalyzer` returns from `GetInfo()` with
+* gps caches the results your `ProjectAnalyzer` returns from `DeriveManifestAndLock()` with
   respect to the revision being analyzed. Thus, `ProjectAnalyzer`
   implementations should be stateless: given the same input code tree,
-  `GetInfo()` should always return the same results.
+  `DeriveManifestAndLock()` should always return the same results.
 * Tools should generally not be doing any static analysis of source code in
-  `GetInfo()`; gps does all the necessary import graph analysis elsewhere.
+  `DeriveManifestAndLock()`; gps does all the necessary import graph analysis elsewhere.
 * Pursuant to the previous, `$GOPATH` does not matter here. The last few
   elements of the root `path` and `ProjectRoot` are unlikely to align in the
   way they would need to if `$GOPATH` were in play.
@@ -725,7 +730,7 @@ When it comes time for the solver to pick a version for `D`, then:
 
 * IF the `SolveParameters` contain no lock data (from `Root`), OR the version
   for `D` fails to meet constraints
-* AND IF the `ProjectAnalyzer`'s `GetInfo()` method reports a `Lock` for `B`
+* AND IF the `ProjectAnalyzer`'s `DeriveManifestAndLock()` method reports a `Lock` for `B`
 * AND IF that `Lock` contains a version for `D` (this is `B`'s' _preferred
   version_ of `D`)
 * AND IF that preferred version of `D` is acceptable according to all other constraints
@@ -735,7 +740,7 @@ This fairly abstruse path is important for the Go ecosystem because it builds
 a bridge to the way most Go dependency management tools (such as
 [`godep`](https://github.com/tools/godep)) have historically worked: simply
 locking to a revision. If your tool reads in a `Godeps.json` file and returns it
-as the `Lock` from `GetInfo()`, then the versions given therein
+as the `Lock` from `DeriveManifestAndLock()`, then the versions given therein
 will probably end up in the `Solution`. That'll be the case unless/until:
 
 * Some project, root or otherwise, expresses an incompatible version constraint
@@ -754,12 +759,12 @@ criteria. At that point, the same rules apply - the picked preferred version
 will be used only if it meets all constraints, and the root lock doesn't offer
 an [acceptable] version.
 
-A tool can implement preferred versions by returning a `Lock` from `GetInfo()`:
+A tool can implement preferred versions by returning a `Lock` from `DeriveManifestAndLock()`:
 
 ```go
 type PreferredVersionsAnalyzer struct{}
 
-func (a PreferredVersionsAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a PreferredVersionsAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return findAManifestElseNil(), findSomeLockDataElseNil(), nil
 }
 ```
@@ -770,7 +775,7 @@ for your tool, you can ensure they're never used by always returning a `nil`
 ```go
 type NoMagicAnalyzer struct{}
 
-func (a NoMagicAnalyzer) GetInfo(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
+func (a NoMagicAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return findAManifestElseNil(), nil, nil
 }
 ```

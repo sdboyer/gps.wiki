@@ -213,10 +213,10 @@ methods](https://godoc.org/github.com/sdboyer/gps#SourceManager):
 * `ListPackages(ProjectName, Version) (PackageTree, error)`: given a name AND a
   version, and performs static analysis on the tree rooted at that import path,
   at that version, and returns the result.
-* `GetProjectInfo(ProjectName, Version) (Manifest, Lock, error)`: given a name and
-  a version, this checks the right version out to disk, then asks the injected
-  `ProjectAnalyzer` to analyze that tree and provide us with a manifest and/or
-  lock.
+* `GetManifestAndLock(ProjectName, Version) (Manifest, Lock, error)`: given a
+  name and a version, this checks the right version out to disk, then asks the
+  injected `ProjectAnalyzer` to analyze that tree and provide us with a
+  manifest and/or lock.
 
 ### Version queues and (transitive) stability
 
