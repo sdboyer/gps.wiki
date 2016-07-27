@@ -96,7 +96,6 @@ func (a NaiveAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gp
 	return nil, nil, nil
 }
 
-// Reports the name and version of the analyzer. This is mostly irrelevant.
 func (a NaiveAnalyzer) Info() (name string, version *semver.Version) {
 	v, _ := semver.NewVersion("v0.0.1")
 	return "example-analyzer", v
