@@ -49,9 +49,7 @@ The absolute minimum required to get `gps` running looks something like this:
 ```go
 package main
 
-// Drawn from https://github.com/sdboyer/gps/blob/master/example.go,
-// which you can build and test out on your own projects. Just don't run it on
-// anything with a volatile vendor/ directory - it will be overwritten!
+// Derived from https://github.com/sdboyer/gps/blob/master/example.go (which compiles!)
 
 import (
 	"go/build"
@@ -63,7 +61,10 @@ import (
 )
 
 func main() {
+	// Operate on the current directory
 	root, _ := os.Getwd()
+	// Assume the current directory is correctly placed on a GOPATH, and derive
+	// the ProjectRoot from it
 	srcprefix := filepath.Join(build.Default.GOPATH, "src") + string(filepath.Separator)
 	importroot := filepath.ToSlash(strings.TrimPrefix(root, srcprefix))
 
@@ -72,12 +73,15 @@ func main() {
 		ImportRoot:  gps.ProjectRoot(importroot),
 	}
 
+	// Set up a SourceManager. This mediates access to actual code repositories.
 	sourcemgr, _ := gps.NewSourceManager(NaiveAnalyzer{}, ".repocache", false)
 	defer sourcemgr.Release()
 
 	solver, _ := gps.Prepare(params, sourcemgr)
 	solution, err := solver.Solve()
 	if err == nil {
+		// If no failure, blow away the vendor dir and write a new one out,
+		// stripping nested vendor directories as we go.
 		os.RemoveAll(filepath.Join(root, "vendor"))
 		gps.CreateVendorTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
 	}
@@ -85,10 +89,14 @@ func main() {
 
 type NaiveAnalyzer struct{}
 
+// DeriveManifestAndLock gets called when the solver needs manifest/lock data
+// for a particular project (the gps.ProjectRoot parameter) at a particular
+// version. That version will be checked out in a directory rooted at path.
 func (a NaiveAnalyzer) DeriveManifestAndLock(path string, n gps.ProjectRoot) (gps.Manifest, gps.Lock, error) {
 	return nil, nil, nil
 }
 
+// Reports the name and version of the analyzer. This is mostly irrelevant.
 func (a NaiveAnalyzer) Info() (name string, version *semver.Version) {
 	v, _ := semver.NewVersion("v0.0.1")
 	return "example-analyzer", v
