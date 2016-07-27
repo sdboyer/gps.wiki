@@ -322,7 +322,7 @@ occur.
 
 For example, imagine a simple depgraph:
 
-![]((https://cloud.githubusercontent.com/assets/21599/17191359/a5ba26bc-5417-11e6-83a9-bfd55832ca76.png)
+![](https://cloud.githubusercontent.com/assets/21599/17191359/a5ba26bc-5417-11e6-83a9-bfd55832ca76.png)
 
 Now, say that `A` wants to source `C` from `Cfork` instead. That's all fine for
 `A` when acting on its own, but for this project it's a problem, because `B`
