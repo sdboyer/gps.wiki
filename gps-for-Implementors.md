@@ -27,11 +27,12 @@ Note that it might be worth skimming the
 - [Minimum Viable Implementation](#minimum-viable-implementation)
 - [Solver Inputs: `SolveParameters`](#solver-inputs-solveparameters)
   - [Manifests and Locks](#manifests-and-locks)
-  - [`Manifest` data](#manifest-data)
+  - [`RootManifest` data](#rootmanifest-data)
     - [`ProjectIdentifier`](#projectidentifier)
+    - [Ignoring Packages](#ignoring-packages)
+    - [Overrides](#overrides)
   - [`Lock` data](#lock-data)
   - [`ToChange`, `ChangeAll` and `Downgrade`](#tochange-changeall-and-downgrade)
-  - [Ignoring Packages](#ignoring-packages)
   - [`Trace` and `Tracelogger`](#trace-and-tracelogger)
 - [Preparing a `Solver`](#preparing-a-solver)
   - [`Solve.HashInputs()`](#solvehashinputs)
@@ -173,6 +174,9 @@ that there are two types of metadata that describe a project/package tree:
   providing lists of
   [`ProjectConstraints`](https://godoc.org/github.com/sdboyer/gps#ProjectConstraint).
   Manifests are the single most important **input** to a `gps` solver.
+* [`RootManifests`](https://godoc.org/github.com/sdboyer/gps#RootManifest)
+  compose `Manifest`, but provide some additional information - overrides and
+  ignores. This reflects the special privileges afforded to the root project.
 * [`Locks`](https://godoc.org/github.com/sdboyer/gps#Lock) describe an exact,
   reproducible build. Locks are the
   [`Solution`](https://godoc.org/github.com/sdboyer/gps#Solution) that a `gps`
@@ -188,17 +192,17 @@ lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
 handle those files, implement `gps`' `Manifest` and `Lock`, respectively. (At least, once [gps is merged in](https://github.com/Masterminds/glide/pull/384))
 
-### `Manifest` data
+### `RootManifest` data
 
 In [the example](#minimum-viable-implementation), we included neither a
-`Manifest` nor a `Lock`. This works - `gps` will simply treat every external
+`RootManifest` nor a `Lock`. This works - `gps` will simply treat every external
 import of the root project as
 [having no version constraint]((https://godoc.org/github.com/sdboyer/gps#Any)) - but for a
-real tool, not providing at least a `Manifest` sorta misses the point of using `gps`.
+real tool, not providing at least a `RootManifest` sorta misses the point of using `gps`.
 
-OK, back to examples: let's say the project we're operating on imports
-`github.com/foo/bar`, and we only want to accept the `master` branch for it.
-This manifest expresses that requirement:
+Let's say the project we're operating on imports `github.com/foo/bar`, and we
+only want to accept the `master` branch for it. This manifest expresses that
+requirement:
 
 ```go
 m := gps.SimpleManifest{
@@ -235,7 +239,7 @@ gps.ProjectIdentifier{
 ```
 This tells `gps` that we want to fulfill import requiremnts from the tree of
 `github.com/foo/bar` by sourcing it from (what is presumably) a fork. You can
-also specify the exact URL: 
+also specify the exact URL:
 
 ```go
 gps.ProjectIdentifier{
@@ -255,11 +259,107 @@ gps.ProjectIdentifier{
 }
 ```
 Manifests also allow you to express test-only dependency constraints. The
-mechanics are essentially the same - build up a `[]gps.ProjectConstraint` - but
+mechanics are essentially the same - build up a `[]ProjectConstraint` - but
 test imports and constraints are only incorporated if a flag explicitly
 indicates they should be. For now, that flag is not accessible to tools; `gps`
 hardcodes it to only be enabled for the root project's test dependencies.
-(That'll make more sense when we get to `Analyzer`, later on.)
+(That'll make more sense when we get to [`ProjectAnalyzer`](#the-projectanalyzer) a bit later.)
+
+#### Ignoring Packages
+
+One of `gps`'s chief goals is that solving should produce a solution that not
+only meets version constraints, but can _actually compile_. To that end, `gps`
+looks to static analysis of the source to determine
+what all packages have to be present in order for a build to be successful. In
+the future, `gps` will also perform type compatibility analysis between
+importers and importees, and reject solutions that fail that check.
+
+For the most part, this works well out of the box. `gps` knows how to ignore
+stdlib import paths, the [old unqualified `appengine`
+paths](https://github.com/golang/appengine#2-update-import-paths), and some
+other common ones. But if your user's project has, either locally or
+transitively, import paths that `gps` needs to ignore, then
+`RootManifest.IgnorePackages()` is how you tell `gps` to do so. They're
+reported through this method on the expectation that most tools will want to
+provide the user a facility for defining ignores as part of their
+manifest, so grouping them together makes sense.
+
+Please do note that it's a method on `RootManifest`, not `Manifest`. Defining
+ignores are one of the special privileges given only to the root project.
+
+When you tell `gps` to ignore an import path, it's important to remember that `gps`
+not only ignores the package at that import path, but it also ignores any new
+import paths introduced in that package. For example, let's say we have the following import graph: package `root` imports packages `A` and `B`, etc.:
+
+![](https://cloud.githubusercontent.com/assets/21599/16905176/11a78b4e-4c70-11e6-8a8e-65f9f25c5c96.png)
+
+If the solver were operating on this import graph and were told to ignore `B`, we might visualize it as so:
+
+![](https://cloud.githubusercontent.com/assets/21599/16905177/13c5a91a-4c70-11e6-97c9-f2303acdd155.png)
+
+The import link from `Root` to `B` is ignored when looking at `Root`'s import
+paths. `B` never makes it into the import graph, and as a result, `D` is never
+discovered at all: no version constraint checks are made against it, and the
+returned `Solution` (which we'll get to soon) will not include it. `C`,
+however, is still considered as normal, because it is reachable through
+`A`.
+
+Now, `gps` _could_ add a different type of 'ignore' mechanism that allows `D`
+to be discovered through `B`, but skips checks on `B` and omits it from the
+solution. A use case will have to present itself, though, and the mechanism it
+will be given a different name; ignores will continue to operate as-is.
+
+#### Overrides
+
+Overrides, like ignores, are a special privilege of the root project, reported
+through `RootManifest.Overrides()`. They allow the root to enforce that a
+`ProjectRoot` will always have a particular `Constraint` and/or `NetworkName`,
+superceding any `ProjectConstraint` reported from
+`Manifest.GetDependencyConstraints()`. Put another way, overrides make it
+impossible for a conflict to occur on those properties.
+
+For example, imagine a simple depgraph:
+
+![]((https://cloud.githubusercontent.com/assets/21599/17191359/a5ba26bc-5417-11e6-83a9-bfd55832ca76.png)
+
+Now, say that `A` wants to source `C` from `Cfork` instead. That's all fine for
+`A` when acting on its own, but for this project it's a problem, because `B`
+still wants `C` to come from `C`, not `Cfork`:
+
+![](https://cloud.githubusercontent.com/assets/21599/17191362/a7ad159c-5417-11e6-96b7-c9a18a1c05fa.png)
+
+This disagreement between `A` and `B` on where `C` should be sourced from
+results in a conflict. With overrides, though, the root project has the power
+to step in and decree that `Cfork` should be used:
+
+![](https://cloud.githubusercontent.com/assets/21599/17191365/aa1a1b04-5417-11e6-8421-0a6cd1217d8c.png)
+
+Of course, the `RootManifest` could also mandate that regular `C` be used, or
+some entirely different source.
+
+The same idea applies with version constraints - if the `RootManifest`
+specifies a `Constraint` override for a given `ProjectRoot`, then that will be
+swapped in for all dependencies on that `ProjectRoot`.
+
+It's worth noting that all other version constraint interactions involving
+narrowing what's acceptable, by computing [constraint
+intersection](https://godoc.org/github.com/sdboyer/gps#Constraint). Overrides
+are the only way a constraint can widen beyond what any individual dependency
+demands.
+
+Overrides are a powerful feature, and are tremendously useful for asserting
+control over an unruly depgraph and ecosystem. But they must be used with care.
+Because they are a special privilege of the root project, any "fixes" made via
+a project's overrides will have no effect if that project is pulled in as
+something else's dependency. Overuse of overrides has the potential to create
+an "arms race" in the ecosystem: the more people use overrides, the more
+*other* people have to use overrides in order to achieve a sane build.
+
+Note that overrides are expressed a bit differently from normal constraints (though
+[normal constraints are likely to become like overrides](https://github.com/sdboyer/gps/issues/80)). Instead
+of a `[]ProjectConstraint`, `RootManifest.Overrides()` must return a
+[`ProjectConstraints`](https://godoc.org/github.com/Masterminds/glide/cfg#ProjectConstraints).
+They hold the same information, but are arranged in a `map` instead.
 
 ### `Lock` data
 
@@ -418,44 +518,6 @@ work from the bottom of the constrained range, rather than the top. The PHP
 community has found this capability useful in CI for ecosystem robustness;
 turning that flag on and quickly running tests can help users ensure their
 constraint ranges are honest.
-
-### Ignoring Packages
-
-One of `gps`'s chief goals is that solving should produce a solution that not
-only meets version constraints, but can _actually compile_. To that end, `gps`
-looks to static analysis of the source to determine
-what all packages have to be present in order for a build to be successful. In
-the future, `gps` will also perform type compatibility analysis between
-importers and importees, and reject solutions that fail that check.
-
-For the most part, this works well out of the box. `gps` knows how to ignore
-stdlib import paths, the [old unqualified `appengine`
-paths](https://github.com/golang/appengine#2-update-import-paths), and some
-other common ones. But if your user's project has, either locally or
-transitively, import paths that `gps` needs to ignore, then `Ignore` is how you
-tell `gps` to do so.
-
-When you tell `gps` to ignore an import path, it's important to remember that `gps`
-not only ignores the package at that import path, but it also ignores any new
-import paths introduced in that package. For example, let's say we have the following import graph: package `root` imports packages `A` and `B`, etc.:
-
-![](https://cloud.githubusercontent.com/assets/21599/16905176/11a78b4e-4c70-11e6-8a8e-65f9f25c5c96.png)
-
-If the solver were operating on this import graph and were told to ignore `B`, we might visualize it as so:
-
-![](https://cloud.githubusercontent.com/assets/21599/16905177/13c5a91a-4c70-11e6-97c9-f2303acdd155.png)
-
-The import link from `Root` to `B` is ignored when looking at `Root`'s import
-paths. `B` never makes it into the import graph, and as a result, `D` is never
-discovered at all: no version constraint checks are made against it, and the
-returned `Solution` (which we'll get to soon) will not include it. `C`,
-however, is still considered as normal, because it is reachable through
-`A`.
-
-Now, `gps` _could_ add a different type of 'ignore' mechanism that allows `D`
-to be discovered through `B`, but skips checks on `B` and omits it from the
-solution. A use case will have to present itself, though, and the mechanism it
-will be given a different name; ignores will continue to operate as-is.
 
 ### `Trace` and `Tracelogger`
 
