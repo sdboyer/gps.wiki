@@ -311,12 +311,14 @@ will be given a different name; ignores will continue to operate as-is.
 
 #### Overrides
 
-Overrides, like ignores, are a special privilege of the root project, reported
-through `RootManifest.Overrides()`. They allow the root to enforce that a
-`ProjectRoot` will always have a particular `Constraint` and/or `NetworkName`,
-superceding any `ProjectConstraint` reported from
-`Manifest.GetDependencyConstraints()`. Put another way, overrides make it
-impossible for a conflict to occur on those properties.
+Overrides, like ignores, are a special privilege of the root project, and are
+reported through `RootManifest.Overrides()`. They allow the root to enforce
+that a `ProjectRoot` will always have a particular `Constraint` and/or
+`NetworkName`, superceding any `ProjectConstraint` reported from any dependency
+(or root's own) `Manifest.GetDependencyConstraints()`.
+
+Put another way, overrides make it impossible for certain types of conflicts to
+occur.
 
 For example, imagine a simple depgraph:
 
