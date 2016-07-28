@@ -575,11 +575,14 @@ intuitive handle for how `gps` solving works. `gps` includes a
 [suite](https://github.com/sdboyer/gps/blob/v0.7.0/solve_bimodal_test.go#L35)
 of different inputs with expected outputs. Running them with `go test -v
 -short` will include the trace output for each fixture. You can additionally
-isolate a specific fixture by passing its name, e.g. `go test -v -short
--gps.fix="simple dependency tree"`.
+isolate a specific fixture by passing its name, like so:
+
+```
+$ go test -v -short -gps.fix="simple dependency tree"`
+````
 
 `Trace` and `Tracelogger` are the last of the `SolveParameters`, so we're ready
-to move on to the next major step.
+to move on to the next major part.
 
 ## Preparing a `Solver`
 
