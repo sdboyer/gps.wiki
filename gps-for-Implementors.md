@@ -553,7 +553,7 @@ something like this:
 | | | try bitbucket.com/hinkle/crinkle@1.0.2
 | | | ✗ bitbucket.com/hinkle/crinkle@1.0.2 not allowed by constraint <=1.0.1:
 | | | |   <=1.0.1 from github.com/foo/bar@1.0.0
-| | | try foo@1.0.1
+| | | try bitbucket.com/hinkle/crinkle@1.0.1
 | | ✓ select bitbucket.com/hinkle/crinkle@1.0.1 w/1 pkgs
 | | | ? attempt bang with 1 pkgs; 1 versions to try
 | | | | try github.com/quark/quiggle@1.0.0
