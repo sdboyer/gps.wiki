@@ -84,7 +84,7 @@ func main() {
 		// If no failure, blow away the vendor dir and write a new one out,
 		// stripping nested vendor directories as we go.
 		os.RemoveAll(filepath.Join(root, "vendor"))
-		gps.CreateVendorTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
+		gps.WriteDepTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
 	}
 }
 
@@ -863,7 +863,7 @@ solver, _ := gps.Prepare(params, sourcemgr)
 solution, err := solver.Solve()
 if err == nil {
 	os.RemoveAll(filepath.Join(root, "vendor"))
-	gps.CreateVendorTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
+	gps.WriteDepTree(filepath.Join(root, "vendor"), solution, sourcemgr, true)
 }
 ```
 If solving fails, the error returned will (or should - this is an area [we're
@@ -882,7 +882,7 @@ existing `vendor/` directory. That's extremely unsafe, of course; real tools
 will probably want to write out a tree first to a tmp dir, then swap it in for
 the existing `vendor/` directory only if doing so caused no errors.
 
-The final boolean parameters to `CreateVendorTree` determines whether or not
+The final boolean parameters to `WriteDepTree` determines whether or not
 `vendor/` directories nested within dependencies should be removed. This should
 generally be an aggressive "yes!" - if any code is present in nested vendor
 directories, *not* stripping it out will mean the user isn't actually getting
