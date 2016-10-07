@@ -124,45 +124,54 @@ However, the only two required properties are the ones we see here:
 root, _ := os.Getwd()
 params := gps.SolveParameters{
 	RootDir: root,
-	ImportRoot: gps.ProjectRoot("github.com/sdboyer/example-project"),
 }
+params.RootPackageTree, _ = gps.ListPackages(root, importroot)
 	
 solver, _ := gps.Prepare(params, sourcemgr)
 ```
 `RootDir` is the root filesystem path of the project on which you want `gps` to
 operate, so `os.Getwd()` makes at least some sense for a naive case. It's
 probably wise, though not currently required, that your tool ensure that
-`RootDir` points to a directory under an active `$GOPATH`. It's also probably
-wise that the tail portion of `RootDir`, trimmed of `$GOPATH/src`, be the same
-as `ImportRoot`.
+`RootDir` points to a directory under an active `$GOPATH`.
 
-`ImportRoot` is a
-[`ProjectRoot`](https://godoc.org/github.com/sdboyer/gps#ProjectRoot) - just a
-type alias for `string` - but a crucial concept in `gps`, as the docs indicate.
-`gps` relies heavily on the idea of "projects" - trees of packages, all of
-which are to be covered by a single `vendor/` directory. `ProjectRoot` is the
-import path at the root of that tree. So, if we were to stop using `os.Getwd()`
-and explicitly set `RootDir`, our `SolveParameters` might look like this:
+`RootPackageTree` is a
+[`PackageTree`](https://godoc.org/github.com/sdboyer/gps#PackageTree)
+describing the root project.
+[`ListPackages()`](https://godoc.org/github.com/sdboyer/gps#ListPackages)
+creates this object by parsing import statements from the tree of all packages
+contained within root project. `RootPackageTree` also has an `ImportRoot` property, of type
+[`ProjectRoot`](https://godoc.org/github.com/sdboyer/gps#ProjectRoot).
+`ProjectRoot`s are just a type alias for `string`, and `ListPackages()` sets
+its second parameter as the `ImportRoot` for the `PackageTree` it returns.
+
+The `ProjectRoot` type exists, despite being only a type alias for strings,
+because project roots are a crucial concept. `gps` relies heavily on the idea
+of "projects" - trees of packages, all of which are to be covered by a single
+`vendor/` directory. A `ProjectRoot` is the import path at the root of that
+tree.
+
+So, if we were to stop using `os.Getwd()` and explicitly set `RootDir`, our
+`SolveParameters` be composed like this:
 
 ```go
 params := gps.SolveParameters{
 	RootDir: "/home/sdboyer/go/src/github.com/sdboyer/example-project",
-	ImportRoot: gps.ProjectRoot("github.com/sdboyer/example-project"),
 }
+params.RootPackageTree, _ = gps.ListPackages(params.RootDir, "github.com/sdboyer/example-project")
 
 solver, _ := gps.Prepare(params, sourcemgr)
 ```
-Almost everywhere that `ProjectRoot` is used in `gps`, it _must_
-correspond not only to the root of a project, but also to the root of a
-repository. This restriction may be relaxed in the future, but for now, assuming that project
-root == repository root avoids a whole bunch of classes of problems.
+Almost everywhere that `ProjectRoot` is used in `gps`, it _must_ correspond not
+only to the root of a project, but also to the root of a repository. This
+restriction may be relaxed in the future, but we use it for now; assuming that project
+root == repository root makes _many_ problems much easier.
 
-The only exception to this rule is the situation we're looking at right now:
-when declaring the project for which we're solving, it's OK for it not to be at
-a repository root. The only catch is, if your users want to make their project
-consumable as a dependency, then the project root must be the repository root.
-So, this restriction is probably fine for start-of-the-import-graph projects or
-company-internal monorepos.
+The only exception to this rule is the present situation: when declaring the
+project for which we're solving, it's OK for it not to be at a repository root.
+But projects are only consumable as dependencies if they're at the repository
+root, so this exception is really only applicable for company monorepos or
+other non-public cases where you can guarantee no one will ever need to import
+your project.
 
 ### Manifests and Locks
 
@@ -187,13 +196,13 @@ that there are two types of metadata that describe a project/package tree:
   can also act as supplemental inputs.
 
 While `gps` does define interfaces that a tool must implement, it does not care
-where a tool gets the information from. It's probably a good idea to represent
+where a tool gets the information from. That said, it's probably a good idea to represent
 these as files contained within the project tree; for example, glide's manifest
 is [`glide.yaml`](https://glide.readthedocs.io/en/latest/glide.yaml/), and its
 lock is [`glide.lock`](https://glide.readthedocs.io/en/latest/glide.lock/); its
 [`Config`](https://godoc.org/github.com/Masterminds/glide/cfg#Config) and
 [`Lock`](https://godoc.org/github.com/Masterminds/glide/cfg#Lock) types, which
-handle those files, implement `gps`' `Manifest` and `Lock`, respectively. (At least, once [gps is merged in](https://github.com/Masterminds/glide/pull/384))
+handle those files, implement `gps`' `Manifest` and `Lock`, respectively. (Or they will once [gps is merged in](https://github.com/Masterminds/glide/projects/1))
 
 ### `RootManifest` data
 
@@ -225,14 +234,13 @@ m := gps.SimpleManifest{
 are mostly what meets the eye - they only allow versions of a certain type
 through. There's a little more to
 [`ProjectIdentifiers`](https://godoc.org/github.com/sdboyer/gps#ProjectIdentifier),
-though. They're another layer atop of `ProjectRoot`s, which are in turn a layer
-on top of plain old import paths.
+though. They're another layer atop of `ProjectRoot`s.
 
 #### `ProjectIdentifier`
 
 `ProjectIdentifiers` allow you to designate
 an alternate network location from which a given root import path should be
-fulfilled:
+sourced:
 
 ```go
 gps.ProjectIdentifier{
@@ -241,8 +249,8 @@ gps.ProjectIdentifier{
 }
 ```
 This tells `gps` that we want to fulfill import requiremnts from the tree of
-`github.com/foo/bar` by sourcing it from (what is presumably) a fork. You can
-also specify the exact URL:
+`github.com/foo/bar` by sourcing it from (presumably) a fork. You can also
+specify the exact URL:
 
 ```go
 gps.ProjectIdentifier{
@@ -270,12 +278,12 @@ hardcodes it to only be enabled for the root project's test dependencies.
 
 #### Ignoring Packages
 
-One of `gps`'s chief goals is that solving should produce a solution that not
-only meets version constraints, but can _actually compile_. To that end, `gps`
-looks to static analysis of the source to determine
-what all packages have to be present in order for a build to be successful. In
-the future, `gps` will also perform type compatibility analysis between
-importers and importees, and reject solutions that fail that check.
+One of `gps`'s goals is that solving should produce a solution that not only
+meets version constraints, but can _actually compile_. To that end, `gps` looks
+to static analysis of the source to determine what all packages have to be
+present in order for a build to be successful. In the future, `gps` will also
+perform type compatibility analysis between importers and importees, and reject
+solutions that fail that check.
 
 For the most part, this works well out of the box. `gps` knows how to ignore
 stdlib import paths, the [old unqualified `appengine`
@@ -287,12 +295,13 @@ reported through this method on the expectation that most tools will want to
 provide the user a facility for defining ignores as part of their
 manifest, so grouping them together makes sense.
 
-Please do note that it's a method on `RootManifest`, not `Manifest`. Defining
+Do note that it's a method on `RootManifest`, not `Manifest`. Defining
 ignores are one of the special privileges given only to the root project.
 
-When you tell `gps` to ignore an import path, it's important to remember that `gps`
-not only ignores the package at that import path, but it also ignores any new
-import paths introduced in that package. For example, let's say we have the following import graph: package `root` imports packages `A` and `B`, etc.:
+When you tell `gps` to ignore an import path, it's important to remember that
+`gps` not only ignores the package at that import path, but it also ignores any
+new import paths introduced in that package. For example, let's say we have the
+following import graph: package `root` imports packages `A` and `B`, etc.:
 
 ![](https://cloud.githubusercontent.com/assets/21599/16905176/11a78b4e-4c70-11e6-8a8e-65f9f25c5c96.png)
 
@@ -360,11 +369,11 @@ something else's dependency. Overuse of overrides has the potential to create
 an "arms race" in the ecosystem: the more people use overrides, the more
 *other* people have to use overrides in order to achieve a sane build.
 
-Note that overrides are expressed a bit differently from normal constraints (though
-[normal constraints are likely to become like overrides](https://github.com/sdboyer/gps/issues/80)). Instead
+Note that overrides are expressed a bit differently from normal constraints . Instead
 of a `[]ProjectConstraint`, `RootManifest.Overrides()` must return a
 [`ProjectConstraints`](https://godoc.org/github.com/Masterminds/glide/cfg#ProjectConstraints).
-They hold the same information, but are arranged in a `map` instead.
+They hold the same information, but are arranged in a `map` instead (though
+[normal constraints are likely to become like overrides](https://github.com/sdboyer/gps/issues/80)).
 
 ### `Lock` data
 
