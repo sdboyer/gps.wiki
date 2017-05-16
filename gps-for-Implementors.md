@@ -1,5 +1,4 @@
-_Hi! We're thrilled you're thinking about building a tool with `gps`. Feedback
-on these docs, or the library itself, is always welcome!_ 🎉 
+**NOTE - these docs are out of date. They're still mostly accurate at a high-level, but details have been rearranged, and function signatures changed. The diagrams and general concepts sections have probably aged the best.**
 
 `gps` is a library for folks interested in [fully solving the package management
 problem](https://medium.com/@sdboyer/so-you-want-to-write-a-package-manager-4ae9c17d9527).
